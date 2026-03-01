@@ -8,12 +8,12 @@ from fastapi import status
 from fastapi.logger import logger
 from pydantic import BaseModel
 
-from ... import models, schemas
-from ...utils.tools import Tools
-from ..test_main import TestClient, TestingSessionLocal, fake
-from . import fake_model
-from .switch_fake import SwitchFake
-from .tools import get_levels
+from app import models, schemas
+from app.tests.test_main import TestClient, TestingSessionLocal, fake
+from app.tests.utils import fake_model
+from app.tests.utils.switch_fake import SwitchFake
+from app.tests.utils.tools import get_levels
+from app.utils.tools import Tools
 
 
 def get_model_attribute_json(model: dict, attribute: str):

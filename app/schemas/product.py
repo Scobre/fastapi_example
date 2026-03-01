@@ -2,8 +2,8 @@ from typing import Annotated
 
 from pydantic import ConfigDict, StringConstraints, confloat, field_validator
 
-from .custom_base import CustomBase
-from .shop import Shop
+from app.schemas.custom_base import CustomBase
+from app.schemas.shop import Shop
 
 
 class ProductUpdate(CustomBase):

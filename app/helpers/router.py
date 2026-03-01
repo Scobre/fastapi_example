@@ -3,10 +3,10 @@ from fastapi import HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from .. import models, schemas
-from ..utils.tools import Tools
-from .check import Check
-from .check_uniq import CheckUniqHelper
+from app import models, schemas
+from app.helpers.check import Check
+from app.helpers.check_uniq import CheckUniqHelper
+from app.utils.tools import Tools
 
 
 class RouterModelHelper(BaseModel):

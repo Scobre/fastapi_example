@@ -5,9 +5,9 @@ from fastapi.templating import Jinja2Templates
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from sqlalchemy.orm import Session
 
-from .. import models
-from ..config.metadata_tag import MetadataTag
-from ..utils.dependency import Dependency
+from app import models
+from app.config.metadata_tag import MetadataTag
+from app.utils.dependency import Dependency
 
 api_router = APIRouter(
     prefix=MetadataTag.__tag_visual__.prefix, tags=[MetadataTag.__tag_visual__.name]

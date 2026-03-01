@@ -1,8 +1,8 @@
 from pydantic import ConfigDict, conint
 
-from .custom_base import CustomBase
-from .product import Product
-from .user import User
+from app.schemas.custom_base import CustomBase
+from app.schemas.product import Product
+from app.schemas.user import User
 
 
 class CartUpdate(CustomBase):

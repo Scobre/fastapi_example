@@ -5,8 +5,8 @@ from sqlalchemy.ext.declarative import declared_attr
 from sqlalchemy.orm import Session, joinedload, relationship
 from sqlalchemy.sql.elements import BinaryExpression, UnaryExpression
 
-from .. import errors
-from . import Base
+from app import errors
+from app.models import Base
 
 
 class BaseModel(Base):

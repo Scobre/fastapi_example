@@ -2,9 +2,9 @@ import pytest
 import pytest_check as check
 from fastapi import status
 
-from ...config.env import settings
-from ..test_main import TestClient, TestingSessionLocal, client, fake, session
-from ..utils.fake_model import fake_user
+from app.config.env import settings
+from app.tests.test_main import TestClient, TestingSessionLocal, client, fake, session
+from app.tests.utils.fake_model import fake_user
 
 
 class FakeRequest:

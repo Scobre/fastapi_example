@@ -1,8 +1,8 @@
 from sqlalchemy.orm.decl_api import DeclarativeMeta
 
-from ... import models
-from ..test_main import session
-from .model_test import ModelTest
+from app import models
+from app.tests.models.model_test import ModelTest
+from app.tests.test_main import session
 
 
 class TestShop(ModelTest):

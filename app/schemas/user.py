@@ -11,7 +11,7 @@ from pydantic import (
     validator,
 )
 
-from .custom_base import CustomBase
+from app.schemas.custom_base import CustomBase
 
 
 class UserBase(CustomBase):

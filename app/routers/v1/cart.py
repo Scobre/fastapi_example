@@ -1,11 +1,11 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from ... import schemas
-from ...config.auth import Auth
-from ...helpers.check_uniq import CheckUniqHelper
-from ...helpers.router import RouterModelHelper
-from ...utils.dependency import Dependency
+from app import schemas
+from app.config.auth import Auth
+from app.helpers.check_uniq import CheckUniqHelper
+from app.helpers.router import RouterModelHelper
+from app.utils.dependency import Dependency
 
 router = APIRouter(
     dependencies=[Depends(Auth.check_role_user)],

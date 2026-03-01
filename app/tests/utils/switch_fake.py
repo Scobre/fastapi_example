@@ -1,4 +1,4 @@
-from ..test_main import fake
+from app.tests.test_main import fake
 
 
 class SwitchFake:

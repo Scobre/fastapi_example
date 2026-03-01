@@ -5,8 +5,8 @@ import pytest_check as check
 from fastapi import status
 from fastapi.responses import FileResponse
 
-from ...config.env import settings
-from ..test_main import TestClient, client, client_with_engine, fake, session
+from app.config.env import settings
+from app.tests.test_main import TestClient, client, client_with_engine, fake, session
 
 
 def test_get_all_users(client: TestClient):

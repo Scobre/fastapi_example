@@ -5,8 +5,8 @@ from sqlalchemy.orm import Session
 from sqlalchemy.orm.decl_api import DeclarativeMeta
 from typing_extensions import Annotated
 
-from ... import models, schemas
-from ...utils.tools import Tools
+from app import models, schemas
+from app.utils.tools import Tools
 
 
 class HierarchyResponse(BaseModel):

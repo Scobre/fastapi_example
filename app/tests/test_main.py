@@ -5,12 +5,12 @@ from fastapi import status
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import sessionmaker
 
-from ..config.database import Base
-from ..config.env import settings
-from ..config.lifespan import startup
-from ..config.translation import active_translation
-from ..main import app
-from ..utils.dependency import Dependency
+from app.config.database import Base
+from app.config.env import settings
+from app.config.lifespan import startup
+from app.config.translation import active_translation
+from app.utils.dependency import Dependency
+from main import app
 
 engine = sa.create_engine(
     settings.database_url, connect_args={"check_same_thread": False}

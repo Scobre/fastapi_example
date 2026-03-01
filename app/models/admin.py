@@ -1,7 +1,7 @@
 from sqlalchemy import Column, ForeignKey, Integer, PrimaryKeyConstraint
 from sqlalchemy.orm import relationship
 
-from .base_model import BaseModel
+from app.models.base_model import BaseModel
 
 
 class Admin(BaseModel):

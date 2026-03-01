@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from pydantic import ConfigDict, model_validator
 from pydantic_settings import BaseSettings
 
-from ..enums.environment import EnvironmentEnum
+from app.enums.environment import EnvironmentEnum
 
 load_dotenv()
 

@@ -2,11 +2,11 @@ import pytest_check as check
 from pydantic import BaseModel
 from sqlalchemy.orm.decl_api import DeclarativeMeta
 
-from ... import models
-from ...utils.tools import Tools
-from ..test_main import TestingSessionLocal
-from ..utils import fake_model
-from ..utils.switch_fake import SwitchFake
+from app import models
+from app.tests.test_main import TestingSessionLocal
+from app.tests.utils import fake_model
+from app.tests.utils.switch_fake import SwitchFake
+from app.utils.tools import Tools
 
 
 class ModelTest:

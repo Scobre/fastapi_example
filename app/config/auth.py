@@ -9,12 +9,12 @@ from jose import JWTError, jwt
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from .. import models, schemas
-from ..helpers.check import Check
-from ..utils.dependency import Dependency
-from ..utils.tools import Tools
-from . import role as config_role
-from .env import settings
+from app import models, schemas
+from app.config import role as config_role
+from app.config.env import settings
+from app.helpers.check import Check
+from app.utils.dependency import Dependency
+from app.utils.tools import Tools
 
 _oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login/token")
 # _oauth2_scheme = HTTPBearer(auto_error=False)

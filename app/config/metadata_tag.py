@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field
 
-from .env import settings
+from app.config.env import settings
 
 
 class _MetadataTag(BaseModel):

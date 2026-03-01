@@ -4,7 +4,7 @@ from fastapi.logger import logger as logger_fastapi
 from pydantic import BaseModel
 from uvicorn.logging import AccessFormatter, DefaultFormatter
 
-from .env import settings
+from app.config.env import settings
 
 
 class AppFormatter(DefaultFormatter):

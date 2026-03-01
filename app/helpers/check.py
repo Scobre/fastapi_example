@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from sqlalchemy.orm.decl_api import DeclarativeMeta
 
-from ..errors.no_account_user import NoAccountUserError
+from app.errors.no_account_user import NoAccountUserError
 
 
 class Check(BaseModel):

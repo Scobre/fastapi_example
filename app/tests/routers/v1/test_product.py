@@ -1,8 +1,8 @@
 import pytest
 
-from ...test_main import TestClient, TestingSessionLocal, client, session
-from ...utils.fake_model import fake_ability, fake_auth_user
-from ...utils.router_fake import RouterFake
+from app.tests.test_main import TestClient, TestingSessionLocal, client, session
+from app.tests.utils.fake_model import fake_ability, fake_auth_user
+from app.tests.utils.router_fake import RouterFake
 
 product_fake_test = RouterFake(
     name="product",

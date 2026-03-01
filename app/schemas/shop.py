@@ -2,8 +2,8 @@ from typing import Annotated
 
 from pydantic import ConfigDict, StringConstraints, field_validator
 
-from .custom_base import CustomBase
-from .user import User
+from app.schemas.custom_base import CustomBase
+from app.schemas.user import User
 
 
 class ShopUpdate(CustomBase):

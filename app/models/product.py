@@ -2,8 +2,8 @@ from sqlalchemy import Column, Float, ForeignKey, Integer, PrimaryKeyConstraint,
 from sqlalchemy.ext.associationproxy import association_proxy
 from sqlalchemy.orm import relationship
 
-from ..config.constants import CASCADE_ALL_DELETE
-from .base_model import BaseModel
+from app.config.constants import CASCADE_ALL_DELETE
+from app.models.base_model import BaseModel
 
 
 class Product(BaseModel):

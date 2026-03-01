@@ -5,8 +5,8 @@ from fastapi import UploadFile
 from fastapi.logger import logger
 from pydantic import BaseModel
 
-from ..config.env import settings
-from ..errors.topic_error import CreateTopicError
+from app.config.env import settings
+from app.errors.topic_error import CreateTopicError
 
 
 class AWS(BaseModel):

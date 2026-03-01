@@ -4,12 +4,12 @@ import pytest
 from fastapi import status
 from jose import jwt
 
-from ... import models, schemas
-from ...config.auth import Auth, _oauth2_scheme
-from ...config.constants import TIME_ZONE_APP
-from ...config.env import settings
-from ...main import app
-from ..test_main import TestingSessionLocal, fake, session
+from app import models, schemas
+from app.config.auth import Auth, _oauth2_scheme
+from app.config.constants import TIME_ZONE_APP
+from app.config.env import settings
+from app.tests.test_main import TestingSessionLocal, fake, session
+from main import app
 
 
 def fake_machine(

@@ -11,11 +11,11 @@ from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from sqlalchemy import MetaData, create_mock_engine
 from sqlalchemy.orm import Session
 
-from .. import models, schemas
-from ..config.env import settings
-from ..config.metadata_tag import MetadataTag
-from ..config.seeds import Seed
-from ..utils.dependency import Dependency
+from app import models, schemas
+from app.config.env import settings
+from app.config.metadata_tag import MetadataTag
+from app.config.seeds import Seed
+from app.utils.dependency import Dependency
 
 api_router = APIRouter(
     prefix=MetadataTag.__tag_debug__.prefix, tags=[MetadataTag.__tag_debug__.name]

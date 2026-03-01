@@ -8,7 +8,7 @@ from sqlalchemy import (
 from sqlalchemy.ext.associationproxy import association_proxy
 from sqlalchemy.orm import relationship
 
-from .base_model import BaseModel
+from app.models.base_model import BaseModel
 
 
 class ShopMember(BaseModel):

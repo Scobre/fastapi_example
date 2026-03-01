@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-from .env import settings
+from app.config.env import settings
 
 engine = create_engine(
     settings.database_url,

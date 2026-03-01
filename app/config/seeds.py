@@ -8,9 +8,9 @@ from fastapi.logger import logger
 from pydantic import BaseModel
 from sqlalchemy import event, text
 
-from .. import models
-from ..utils.dict_handler import DictHandler
-from .env import settings
+from app import models
+from app.config.env import settings
+from app.utils.dict_handler import DictHandler
 
 
 class Seed(BaseModel):

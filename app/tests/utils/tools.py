@@ -1,4 +1,4 @@
-from ... import models
+from app import models
 
 
 def get_levels(session, role: str, user: models.user.User, owner: str | None = None):

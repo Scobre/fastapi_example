@@ -5,11 +5,11 @@ from fastapi import FastAPI
 from fastapi.logger import logger
 from fastapi.staticfiles import StaticFiles
 
-from ..routers import routers
-from .config_app import ConfigApp
-from .database import engine
-from .logging import Logging
-from .seeds import Seed
+from app.config.config_app import ConfigApp
+from app.config.database import engine
+from app.config.logging import Logging
+from app.config.seeds import Seed
+from app.routers import routers
 
 
 def startup(app: FastAPI, engine):

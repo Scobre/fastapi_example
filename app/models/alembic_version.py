@@ -1,6 +1,6 @@
 from sqlalchemy import Column, PrimaryKeyConstraint, String
 
-from .base_model import BaseModel
+from app.models.base_model import BaseModel
 
 
 class AlembicVersion(BaseModel):

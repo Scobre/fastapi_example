@@ -1,8 +1,8 @@
 from sqlalchemy import Column, ForeignKey, Integer, PrimaryKeyConstraint, Text
 from sqlalchemy.orm import relationship
 
-from ..config.constants import CASCADE_ALL_DELETE
-from .base_model import BaseModel
+from app.config.constants import CASCADE_ALL_DELETE
+from app.models.base_model import BaseModel
 
 
 class Wish(BaseModel):

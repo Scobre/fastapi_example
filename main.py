@@ -1,10 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .config.env import settings
-from .config.lifespan import lifespan
-from .config.metadata_tag import MetadataTag
-from .utils.middleware import add_middlewares
+from app.config.env import settings
+from app.config.lifespan import lifespan
+from app.config.metadata_tag import MetadataTag
+from app.utils.middleware import add_middlewares
 
 # CREATE APP WITH GENERIC PARAMS
 app = FastAPI(

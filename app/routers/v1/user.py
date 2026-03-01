@@ -2,10 +2,10 @@ import i18n
 from fastapi import APIRouter, Body, Depends, Form, HTTPException, status
 from sqlalchemy.orm import Session
 
-from ... import models, schemas
-from ...config.auth import Auth
-from ...helpers.check import Check
-from ...utils.dependency import Dependency
+from app import models, schemas
+from app.config.auth import Auth
+from app.helpers.check import Check
+from app.utils.dependency import Dependency
 
 router = APIRouter(
     dependencies=[Depends(Auth.check_role_user)],

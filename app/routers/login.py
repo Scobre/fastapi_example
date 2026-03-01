@@ -7,11 +7,11 @@ from fastapi.security import OAuth2PasswordRequestForm
 from jose import jwt
 from sqlalchemy.orm import Session
 
-from .. import models
-from ..config.constants import TIME_ZONE_APP
-from ..config.env import settings
-from ..config.metadata_tag import MetadataTag
-from ..utils.dependency import Dependency
+from app import models
+from app.config.constants import TIME_ZONE_APP
+from app.config.env import settings
+from app.config.metadata_tag import MetadataTag
+from app.utils.dependency import Dependency
 
 ACCESS_TOKEN_EXPIRE_MINUTES = 120
 
