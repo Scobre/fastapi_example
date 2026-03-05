@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from app import schemas
+from app import models
 from app.config.auth import Auth
 from app.helpers.router import RouterLinkHelper
 from app.utils.dependency import Dependency
@@ -15,11 +15,11 @@ router_shop_member = RouterLinkHelper(name="shop_member", relations=["shop", "us
 
 @router.post(
     "/",
-    response_model=schemas.shop_member.ShopMember,
+    response_model=models.shop_member.ShopMember,
     status_code=status.HTTP_201_CREATED,
 )
 def create_shop_member(
-    shop_member: schemas.shop_member.ShopMemberBase,
+    shop_member: models.shop_member.ShopMemberBase,
     db: Session = Depends(Dependency.get_db),
 ):
     return router_shop_member.create(db, shop_member.model_dump())

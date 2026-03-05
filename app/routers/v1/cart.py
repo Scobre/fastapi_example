@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from app import schemas
+from app import models
 from app.config.auth import Auth
 from app.helpers.check_uniq import CheckUniqHelper
 from app.helpers.router import RouterModelHelper
@@ -14,30 +14,30 @@ router = APIRouter(
 router_cart = RouterModelHelper(name="cart", parents=["product", "user"], uniq_list=[])
 
 
-@router.post("/", response_model=schemas.cart.Cart, status_code=status.HTTP_201_CREATED)
-def create_cart(cart: schemas.cart.CartBase, db: Session = Depends(Dependency.get_db)):
+@router.post("/", response_model=models.cart.Cart, status_code=status.HTTP_201_CREATED)
+def create_cart(cart: models.cart.CartBase, db: Session = Depends(Dependency.get_db)):
     return router_cart.create(db, cart.model_dump())
 
 
-@router.get("/{cart_id}", response_model=schemas.cart.Cart)
+@router.get("/{cart_id}", response_model=models.cart.Cart)
 def read_cart(cart_id: int, db: Session = Depends(Dependency.get_db)):
     return router_cart.read(db, cart_id)
 
 
-@router.get("/user/{user_id}", response_model=list[schemas.cart.CartList])
+@router.get("/user/{user_id}", response_model=list[models.cart.CartList])
 def list_carts_by_user(user_id: int, db: Session = Depends(Dependency.get_db)):
     return router_cart.list(db, query={"user_id": user_id})
 
 
 @router.put(
     "/{cart_id}",
-    response_model=schemas.cart.Cart,
+    response_model=models.cart.Cart,
     description="The endpoint to update information about the cart with the requested id.",
     response_description="The cart updated",
 )
 def update_cart(
     cart_id: int,
-    new_cart: schemas.cart.CartUpdate,
+    new_cart: models.cart.CartUpdate,
     db: Session = Depends(Dependency.get_db),
 ):
     return router_cart.update(db, cart_id, new_cart.model_dump())

@@ -2,7 +2,7 @@ import i18n
 from fastapi import APIRouter, Body, Depends, Form, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app import models, schemas
+from app import models
 from app.config.auth import Auth
 from app.helpers.check import Check
 from app.utils.dependency import Dependency
@@ -12,9 +12,9 @@ router = APIRouter(
 )
 
 
-@router.get("/me", response_model=schemas.user.User)
+@router.get("/me", response_model=models.user.User)
 def read_user_me(
-    tuple_user: tuple[schemas.user.UserComplete, Session] = Depends(
+    tuple_user: tuple[models.user.UserComplete, Session] = Depends(
         Auth.get_current_user
     )
 ):
@@ -22,8 +22,8 @@ def read_user_me(
     return current_user
 
 
-@router.post("/", response_model=schemas.user.User, status_code=status.HTTP_201_CREATED)
-def create_user(user: schemas.user.UserBase, db: Session = Depends(Dependency.get_db)):
+@router.post("/", response_model=models.user.User, status_code=status.HTTP_201_CREATED)
+def create_user(user: models.user.UserBase, db: Session = Depends(Dependency.get_db)):
     query_matricule = {"matricule": user.matricule}
     Check.model_exist(
         db=db,
@@ -45,13 +45,13 @@ def create_user(user: schemas.user.UserBase, db: Session = Depends(Dependency.ge
     return models.user.User.create(db, **user.model_dump())
 
 
-@router.get("/all_admin", response_model=list[schemas.user.UserBase])
+@router.get("/all_admin", response_model=list[models.user.UserBase])
 def get_all_admin(db: Session = Depends(Dependency.get_db)):
     list_users = models.user.User.where(db, admin={"user_id": {"isnot": None}})
-    return [schemas.user.UserBase(**user.as_dict()) for user in list_users]
+    return [models.user.UserBase(**user.as_dict()) for user in list_users]
 
 
-@router.get("/{user_id}", response_model=schemas.user.User)
+@router.get("/{user_id}", response_model=models.user.User)
 def read_user(user_id: int, db: Session = Depends(Dependency.get_db)):
     db_user = Check.model_exist(
         db=db,
@@ -64,14 +64,14 @@ def read_user(user_id: int, db: Session = Depends(Dependency.get_db)):
 
 @router.put(
     "/{user_id}/is_admin",
-    response_model=schemas.user.User,
+    response_model=models.user.User,
     description="The endpoint to update the attribute is_admin of the user with the requested id.",
     response_description="The user updated",
 )
 def update_user_is_admin(
     user_id: int,
     is_admin: bool = Form(examples=[False]),
-    tuple_user: tuple[schemas.user.UserComplete, Session] = Depends(
+    tuple_user: tuple[models.user.UserComplete, Session] = Depends(
         Auth.get_current_user
     ),
 ):
@@ -96,7 +96,7 @@ def update_user_is_admin(
 @router.delete("/{user_id}")
 def delete_user(
     user_id: int,
-    tuple_user: tuple[schemas.user.UserComplete, Session] = Depends(
+    tuple_user: tuple[models.user.UserComplete, Session] = Depends(
         Auth.get_current_user
     ),
 ):

@@ -8,7 +8,7 @@ from fastapi import status
 from fastapi.logger import logger
 from pydantic import BaseModel
 
-from app import models, schemas
+from app import models
 from app.tests.test_main import TestClient, TestingSessionLocal, fake
 from app.tests.utils import fake_model
 from app.tests.utils.switch_fake import SwitchFake
@@ -73,7 +73,7 @@ class RouterFake(BaseModel):
                 return_json["status_code"] = status.HTTP_200_OK
                 return return_json
             role = fake_ability["role"]
-            user = schemas.user.UserComplete.model_validate(fake_ability["user"])
+            user = models.user.UserComplete.model_validate(fake_ability["user"])
             if request.param == "invalid_manager" and role != "admin":
                 return_json["response_json"] = {
                     "detail": i18n.t(self.message_invalid_role)
@@ -108,7 +108,7 @@ class RouterFake(BaseModel):
         }
         if fake_ability["response"]:
             role = fake_ability["role"]
-            user = schemas.user.UserComplete.model_validate(fake_ability["user"])
+            user = models.user.UserComplete.model_validate(fake_ability["user"])
             if request.param == "invalid_manager" and role != "admin":
                 return_json["response_json"] = {
                     "detail": i18n.t(self.message_invalid_role)
@@ -159,7 +159,7 @@ class RouterFake(BaseModel):
         }
         if fake_ability["response"]:
             role = fake_ability["role"]
-            user = schemas.user.UserComplete.model_validate(fake_ability["user"])
+            user = models.user.UserComplete.model_validate(fake_ability["user"])
             allowed_roles = ["admin"]
             if self.owner == "pro":
                 allowed_roles += ["possessor", "client"]
@@ -197,7 +197,7 @@ class RouterFake(BaseModel):
         return return_json
 
     def update(self, request, session: TestingSessionLocal, fake_ability: dict):
-        new_model = Tools.get_class_from_string(schemas, f"{self.class_name}Update")()
+        new_model = Tools.get_class_from_string(models, f"{self.class_name}Update")()
         new_name_model_key = f"new_{self.name}"
         return_json = {
             self.name_model_id: 0,
@@ -206,7 +206,7 @@ class RouterFake(BaseModel):
         }
         if fake_ability["response"]:
             role = fake_ability["role"]
-            user = schemas.user.UserComplete.model_validate(fake_ability["user"])
+            user = models.user.UserComplete.model_validate(fake_ability["user"])
             if role != "admin" and request.param in ["not_found", "invalid_manager"]:
                 return_json["response_json"] = {
                     "detail": i18n.t(self.message_invalid_role)
@@ -261,7 +261,7 @@ class RouterFake(BaseModel):
             return_json[self.name_model_id] = 0
         if fake_ability["response"]:
             role = fake_ability["role"]
-            user = schemas.user.UserComplete.model_validate(fake_ability["user"])
+            user = models.user.UserComplete.model_validate(fake_ability["user"])
             if role != "admin" and request.param != "valid_params":
                 return_json["status_code"] = status.HTTP_401_UNAUTHORIZED
                 return_json["response_json"] = {

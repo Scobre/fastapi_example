@@ -4,7 +4,7 @@ import pytest
 from fastapi import status
 from jose import jwt
 
-from app import models, schemas
+from app import models
 from app.config.auth import Auth, _oauth2_scheme
 from app.config.constants import TIME_ZONE_APP
 from app.config.env import settings

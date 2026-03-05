@@ -1,8 +1,4 @@
 from pydantic import BaseModel
-from sqlalchemy.orm import Session
-
-from app import models, schemas
-from app.utils.tools import Tools
 
 
 class Role(BaseModel):

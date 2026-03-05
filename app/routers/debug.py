@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from sqlalchemy import MetaData, create_mock_engine
 from sqlalchemy.orm import Session
 
-from app import models, schemas
+from app import models
 from app.config.env import settings
 from app.config.metadata_tag import MetadataTag
 from app.config.seeds import Seed
@@ -89,10 +89,10 @@ def write_schema(db: Session, schema_sql_file: str):
     metadata.create_all(e, checkfirst=True)
 
 
-@api_router.get("/all_users", response_model=list[schemas.user.UserBase])
+@api_router.get("/all_users", response_model=list[models.user.UserBase])
 def get_all_users(db: Session = Depends(Dependency.get_db)):
     list_users = db.query(models.user.User).all()
-    return [schemas.user.UserBase(**user.as_dict()) for user in list_users]
+    return [models.user.UserBase(**user.as_dict()) for user in list_users]
 
 
 @api_router.get("/tables")

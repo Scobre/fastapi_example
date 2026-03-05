@@ -6,23 +6,24 @@ from sqlalchemy.orm import Session, joinedload, relationship
 from sqlalchemy.sql.elements import BinaryExpression, UnaryExpression
 
 from app import errors
-from app.models import Base
+
+# from app.models import Base
 
 
-class BaseModel(Base):
-    __abstract__ = True
+class BaseModel:
+    # __abstract__ = True
     _errors: Exception | None = None
 
-    def __repr__(self) -> str:
-        """This function get the str of an instance.
+    # def __repr__(self) -> str:
+    #     """This function get the str of an instance.
 
-        :returns: str
+    #     :returns: str
 
-        """
-        columns = [
-            f"{key}={getattr(self, key)}" for key in self.__mapper__.columns.keys()
-        ]
-        return f"{self.__class__.__name__}({', '.join(columns)})"
+    #     """
+    #     columns = [
+    #         f"{key}={getattr(self, key)}" for key in self.__mapper__.columns.keys()
+    #     ]
+    #     return f"{self.__class__.__name__}({', '.join(columns)})"
 
     def as_dict(self) -> dict:
         """This function get all the attributes of the instance (except attributes with name starting with _) in a dict.

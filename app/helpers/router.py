@@ -3,7 +3,7 @@ from fastapi import HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from app import models, schemas
+from app import models
 from app.helpers.check import Check
 from app.helpers.check_uniq import CheckUniqHelper
 from app.utils.tools import Tools

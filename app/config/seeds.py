@@ -7,6 +7,7 @@ from alembic.config import Config
 from fastapi.logger import logger
 from pydantic import BaseModel
 from sqlalchemy import event, text
+from sqlmodel import SQLModel
 
 from app import models
 from app.config.env import settings
@@ -70,7 +71,7 @@ class Seed(BaseModel):
 
         """
         with engine.connect() as conn:
-            for table in models.Base.metadata.sorted_tables:
+            for table in SQLModel.metadata.sorted_tables:
                 tablename = str(table)
                 filename = f"app/config/seeds/{tablename}.json"
                 if (
@@ -100,6 +101,6 @@ class Seed(BaseModel):
 
         """
         if settings.fastapi_env.value in ["dev", "test"]:
-            models.Base.metadata.drop_all(bind=engine)
+            SQLModel.metadata.drop_all(bind=engine)
             cls._create_database()
             cls.initialize_table(engine)

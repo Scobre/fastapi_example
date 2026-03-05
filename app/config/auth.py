@@ -9,7 +9,7 @@ from jose import JWTError, jwt
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from app import models, schemas
+from app import models
 from app.config import role as config_role
 from app.config.env import settings
 from app.helpers.check import Check
@@ -139,14 +139,14 @@ class Auth(BaseModel):
                 )
 
     @classmethod
-    def _get_role(cls, db: Session, user: schemas.user.UserComplete, args: dict) -> set:
+    def _get_role(cls, db: Session, user: models.user.UserComplete, args: dict) -> set:
         """This function get the role of an user for the arguments.
 
         :param db: the session
         :param user: the user
         :param args: the arguments to find the role
         :type db: Session
-        :type user: schemas.user.UserComplete
+        :type user: models.user.UserComplete
         :type args: dict
         :returns: str | None
 
@@ -218,12 +218,12 @@ class Auth(BaseModel):
         response_decode_token: tuple[models.user.User, Session] = Depends(
             staticmethod(_decode_token)
         )
-    ) -> tuple[schemas.user.UserComplete, Session]:
+    ) -> tuple[models.user.UserComplete, Session]:
         """This function check existence of the current user and get it.
 
         :param response_decode_token: the tuple containing the user and the session
         :type response_decode_token: tuple[models.user.User, Session]
-        :returns: tuple[schemas.user.UserComplete, Session]
+        :returns: tuple[models.user.UserComplete, Session]
         :raises HTTPException: raises HTTP exception if the user is None
 
         """
@@ -235,12 +235,12 @@ class Auth(BaseModel):
                 detail=i18n.t(ERROR_INVALID_CREDENTIALS),
                 headers={"WWW-Authenticate": "Bearer"},
             )
-        return (schemas.user.UserComplete.model_validate(user), db)
+        return (models.user.UserComplete.model_validate(user), db)
 
     @classmethod
     def get_level_informations(
         cls,
-        user: schemas.user.UserComplete,
+        user: models.user.UserComplete,
         db: Session,
         level: str,
         model_name: str,
@@ -255,7 +255,7 @@ class Auth(BaseModel):
         :param model_name: the name of the model of the level
         :param query_json: the query to find the model requested
         :param metadata: the metadata where add some informations about the model
-        :type user: schemas.user.UserComplete
+        :type user: models.user.UserComplete
         :type db: Session
         :type level: str
         :type model_name: str
@@ -290,21 +290,21 @@ class Auth(BaseModel):
     def check_role_user(
         cls,
         request: Request,
-        response_user: tuple[schemas.user.UserComplete, Session] = Depends(
+        response_user: tuple[models.user.UserComplete, Session] = Depends(
             staticmethod(get_current_user)
         ),
-    ) -> schemas.user.User:
+    ) -> models.user.User:
         """This function check existence of the current user and the permission of its role and get it.
 
         :param request: the resquest
         :param response_user: the tuple containing the user and the session
         :type request: Request
-        :type request: tuple[schemas.user.UserComplete, Session]
-        :returns: schemas.user.User
+        :type request: tuple[models.user.UserComplete, Session]
+        :returns: models.user.User
 
         """
         current_user, db = response_user
-        user = schemas.user.UserComplete(**current_user.model_dump())
+        user = models.user.UserComplete(**current_user.model_dump())
         if "_json" in request.__dict__ and type(request._json) is dict:
             args = request._json
             args.update(request.scope["path_params"])
@@ -314,4 +314,4 @@ class Auth(BaseModel):
         if "admin" not in role:
             endpoint = request.scope["route"].endpoint.__name__
             cls._check_role_endpoint(tuple(role), endpoint)
-        return schemas.user.User(**user.model_dump())
+        return models.user.User(**user.model_dump())
